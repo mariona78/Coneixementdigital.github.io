@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="estil.css">
+<style>
+h1{position:absolute;left:90px;top:150px;font-weight:400;font-size:118px;line-height:.92;letter-spacing:-1.5px}
+h1 i{font-style:italic}
+.llista{position:absolute;left:90px;right:90px;top:430px;list-style:none}
+.llista li{display:flex;align-items:center;gap:34px;font-size:50px;line-height:1.08;padding:17px 0;border-bottom:1.5px solid rgba(31,42,38,.18)}
+.llista li:last-child{border-bottom:0}
+.llista .p{flex:0 0 46px;height:46px;border-radius:50%;mix-blend-mode:multiply;opacity:.92}
+.llista i{font-style:italic}
+.peu{position:absolute;left:90px;top:1135px;font-size:40px;line-height:1.15;font-style:italic;max-width:640px}
+.logo{right:90px;top:1140px}
+</style></head><body>
+<div class="meta" style="left:60px;top:60px">Promosalut Girona</div>
+<div class="meta" style="right:60px;top:60px">Nadal 2026</div>
+
+<h1>Cada mirada,<br><i>un desig.</i></h1>
+
+<ul class="llista">
+  <li><span class="p" style="background:var(--c3)"></span><span>Que et moguis una mica <i>cada dia</i>.</span></li>
+  <li><span class="p" style="background:var(--c1)"></span><span>Que mengis amb calma i <i>bona companyia</i>.</span></li>
+  <li><span class="p" style="background:var(--c4)"></span><span>Que dormis i <i>descansis el cap</i>.</span></li>
+  <li><span class="p" style="background:var(--c2)"></span><span>Que ningú passi les festes <i>sol</i>.</span></li>
+  <li><span class="p" style="background:var(--c5)"></span><span>Que demanis ajuda <i>quan la necessitis</i>.</span></li>
+  <li><span class="p" style="background:var(--c6)"></span><span>Que surtis a buscar la <i>llum d’hivern</i>.</span></li>
+  <li><span class="p" style="background:var(--c7)"></span><span>Que riguis fort i <i>sovint</i>.</span></li>
+</ul>
+
+<div class="peu">La salut no és cosa d’una sola professió.<br>La fem entre totes.</div>
+<img class="logo" src="logo.png">
+
+<svg class="gra" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .32 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</body></html>
