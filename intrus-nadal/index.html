@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>L'intrús de Nadal</title>
+<meta name="theme-color" content="#0f3d2e">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root{--verd:#0f3d2e;--verd2:#16573f;--vermell:#c8102e;--or:#f5c542;--crema:#fff8ea;--text:#fdfaf3;--fosc:#082519}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--text);
+    background:radial-gradient(circle at 50% 0%,#1d6b4d 0%,var(--verd) 55%,var(--fosc) 100%) fixed;background-color:var(--fosc)}
+  .app{max-width:480px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+  h1{font-size:2.3rem;text-align:center;margin:.4em 0 .1em;color:var(--or);text-shadow:0 3px 0 #7a1020;line-height:1.05}
+  h2{font-size:1.5rem;margin:.2em 0 .5em;text-align:center}
+  .sub{text-align:center;opacity:.85;margin:0 0 1.2em}
+  .panell{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;margin:14px 0}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:14px;font-weight:700}
+  .btn{display:block;width:100%;background:var(--vermell);color:#fff;font-size:1.2rem;padding:15px 18px;box-shadow:0 5px 0 #7a0a1c;margin-top:12px}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0a1c}
+  .btn.or{background:var(--or);color:#4a2c00;box-shadow:0 5px 0 #a07a10}
+  .btn.verd{background:#2e9e5b;box-shadow:0 5px 0 #1a6b3a}
+  .btn.gris{background:#5b6b64;box-shadow:0 5px 0 #34403b}
+  .btn:disabled{opacity:.45;pointer-events:none}
+  .btn.petit{font-size:1rem;padding:10px 14px}
+  input,select{font-family:inherit;font-size:1.15rem;width:100%;padding:13px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:var(--crema);color:#222}
+  input.codi{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:700}
+  label{display:block;font-weight:700;margin:10px 0 6px}
+  .err{background:#7a0a1c;border-radius:12px;padding:10px 14px;margin:10px 0}
+  .barra{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;opacity:.9;gap:8px;flex-wrap:wrap}
+  .barra b{color:var(--or)}
+  .xips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .xip{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 13px;font-weight:700}
+  .xip.jo{background:var(--or);color:#4a2c00}
+  .xip button{background:none;color:inherit;font-size:1rem;padding:0 0 0 6px;opacity:.7}
+  .qr{background:#fff;border-radius:16px;padding:10px;width:230px;margin:0 auto;display:block}
+  .qr svg{width:100%;height:auto;display:block}
+  .codigran{font-size:2.6rem;letter-spacing:.25em;text-align:center;font-weight:800;color:var(--or);margin:8px 0 0}
+  .carta{background:var(--crema);color:#2a1a10;border-radius:22px;padding:28px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25);min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;user-select:none;border:4px dashed var(--vermell)}
+  .carta .paraula{font-size:2.4rem;font-weight:800;color:var(--vermell);margin:.2em 0}
+  .carta.intrus{background:#2a1a10;color:var(--crema);border-color:var(--or)}
+  .carta.intrus .paraula{color:var(--or)}
+  .carta.tapada{background:repeating-linear-gradient(45deg,var(--vermell) 0 18px,#a50d26 18px 36px);color:#fff;border-color:var(--or)}
+  .carta small{opacity:.75}
+  .gran{font-size:3.2rem;font-weight:800;text-align:center;color:var(--or);line-height:1.1;margin:.2em 0;word-break:break-word}
+  .compte{font-size:4rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+  .temps{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:8px 0}
+  .temps i{display:block;height:100%;background:var(--or);width:100%;transition:width .2s linear}
+  .graella{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opcio{background:rgba(255,255,255,.12);color:var(--text);padding:14px 8px;font-size:1.05rem;border:3px solid transparent;word-break:break-word}
+  .opcio.sel{background:var(--or);color:#4a2c00;border-color:#fff}
+  .opcio.intrusopt.sel{background:#2e9e5b;color:#fff}
+  ol.ranking{list-style:none;padding:0;margin:0}
+  ol.ranking li{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;margin:5px 0;background:rgba(255,255,255,.08);font-weight:700}
+  ol.ranking li.jo{background:var(--or);color:#4a2c00}
+  .podi{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:16px 0}
+  .podi div{flex:1;text-align:center;border-radius:14px 14px 0 0;padding:10px 4px;font-weight:800;word-break:break-word}
+  .podi .p1{background:var(--or);color:#4a2c00;min-height:150px}
+  .podi .p2{background:#cfd8dc;color:#333;min-height:115px}
+  .podi .p3{background:#d08a4a;color:#3a1d00;min-height:90px}
+  .podi span{display:block;font-size:2rem}
+  .resultat{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.1);margin:8px 0;gap:8px}
+  .petit{font-size:.9rem;opacity:.8}
+  .centre{text-align:center}
+  .punts{font-size:2.6rem;font-weight:800;color:var(--or);text-align:center}
+  .host{border:2px dashed var(--or);border-radius:16px;padding:12px;margin-top:16px}
+  .host>p{margin:0;font-weight:700;color:var(--or);font-size:.9rem}
+  .demo{font-size:.8rem;opacity:.7;text-align:center;margin-top:24px}
+  .seguents{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;opacity:.8}
+  .bot{animation:bot 1s ease-in-out infinite alternate}
+  @keyframes bot{to{transform:scale(1.06)}}
+  ul.regles{padding-left:20px;margin:6px 0}ul.regles li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="app" id="app"><h1>L'intrús de Nadal</h1><p class="sub">Carregant…</p></div>
+
+<script type="module">
+// ─────────────────── Paraules (tradicions catalanes de Nadal) ───────────────────
+const PARAULES = ["Tió","Caganer","Pessebre","Torrons","Escudella","Carn d'olla","Galets","Neules","Canelons",
+  "Els Pastorets","Sant Esteve","Fira de Santa Llúcia","Cavalcada de Reis","Tortell de Reis","Carbó dolç",
+  "Missa del Gall","Molsa del pessebre","Grèvol","Cant de la Sibil·la","Pessebre vivent","Nadales","Massapà",
+  "Cava","Pilota de l'escudella","Polvorons","El bou i la mula","Patge reial","Carta als Reis","Raïm de Cap d'Any",
+  "Panera de Nadal","Loteria de Nadal","Bastó del tió","Calendari d'Advent","Estel de Betlem",
+  "Riu de paper de plata","Els tres Reis Mags","Barretina del caganer"];
+const TEMPS_VOT = 60;
+
+// ─────────────────── Utilitats ───────────────────
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const barreja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LS = localStorage;
+let pid; // en mode prova, cada pestanya és un jugador diferent
+const fesPid = st => st.getItem('intrus-pid') || (() => { const v = 'p' + Math.random().toString(36).slice(2, 10); st.setItem('intrus-pid', v); return v; })();
+const nomDesat = () => LS.getItem('intrus-nom') || '';
+const quantsIntrusos = n => n < 8 ? 1 : n < 16 ? 2 : 3;
+
+let db, demo = false;
+let codi = (new URLSearchParams(location.search).get('sala') || '').toUpperCase().replace(/[^A-Z]/g, '');
+let room = null, unsub = null, vistaAnterior = '';
+const ui = { veure: false, sel: {}, guess: null, err: '', ronda: null, adv: null, tancat: null, copiat: false };
+
+// ─────────────────── Base de dades: Firebase o mode prova local ───────────────────
+async function iniciaDb() {
+  const cfg = window.FIREBASE_CONFIG;
+  if (cfg && cfg.apiKey && !/POSA/.test(cfg.apiKey)) {
+    const V = '10.12.2';
+    const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-database.js`);
+    const d = F.getDatabase(initializeApp(cfg));
+    let offset = 0;
+    F.onValue(F.ref(d, '.info/serverTimeOffset'), s => offset = s.val() || 0);
+    db = {
+      on: (p, cb) => F.onValue(F.ref(d, p), s => cb(s.val())),
+      update: (p, o) => F.update(F.ref(d, p), o),
+      get: async p => (await F.get(F.ref(d, p))).val(),
+      now: () => Date.now() + offset,
+    };
+  } else {
+    demo = true;
+    const KEY = 'intrus-demo-db';
+    const llegeix = () => JSON.parse(LS.getItem(KEY) || '{}');
+    const parts = p => p.split('/').filter(Boolean);
+    const agafa = (o, p) => { for (const k of parts(p)) { if (o == null) return null; o = o[k]; } return o ?? null; };
+    const posa = (o, p, v) => { const ks = parts(p); const last = ks.pop();
+      for (const k of ks) { if (typeof o[k] !== 'object' || o[k] === null) o[k] = {}; o = o[k]; }
+      if (v === null || v === undefined) delete o[last]; else o[last] = JSON.parse(JSON.stringify(v)); };
+    const oients = new Set();
+    const avisa = () => { const s = llegeix(); oients.forEach(l => l.cb(agafa(s, l.p))); };
+    addEventListener('storage', e => { if (e.key === KEY) avisa(); });
+    db = {
+      on: (p, cb) => { const l = { p, cb }; oients.add(l); setTimeout(() => cb(agafa(llegeix(), p))); return () => oients.delete(l); },
+      update: async (p, o) => { const s = llegeix(); for (const k in o) posa(s, p + '/' + k, o[k]); LS.setItem(KEY, JSON.stringify(s)); avisa(); },
+      get: async p => agafa(llegeix(), p),
+      now: () => Date.now(),
+    };
+  }
+}
+const R = () => 'rooms/' + codi;
+const upd = o => db.update(R(), o);
+
+// ─────────────────── Entrada a la sala ───────────────────
+function subscriu(c) {
+  codi = c;
+  history.replaceState(null, '', location.pathname + '?sala=' + c);
+  if (unsub) unsub();
+  unsub = db.on('rooms/' + c, r => {
+    if (!r) { ui.err = `No hi ha cap partida amb el codi ${c}.`; surt(); return; }
+    room = r;
+    if (ui.ronda !== r.round) { ui.ronda = r.round; ui.adv = null; ui.tancat = null; ui.sel = {}; ui.guess = null; ui.veure = false; }
+    render();
+  });
+}
+function surt() {
+  if (unsub) unsub(); unsub = null; room = null; codi = '';
+  history.replaceState(null, '', location.pathname);
+  vistaAnterior = ''; render();
+}
+const nouCodi = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
+
+async function creaSala(nom) {
+  let c; do { c = nouCodi(); } while (await db.get('rooms/' + c));
+  LS.setItem('intrus-nom', nom);
+  await db.update('rooms/' + c, { host: pid, state: 'lobby', round: 0, createdAt: db.now(),
+    settings: { rounds: 4, clueSecs: 10 }, players: { [pid]: { name: nom, score: 0, joinedAt: db.now() } } });
+  subscriu(c);
+}
+async function entra(nom) {
+  const r = await db.get(R());
+  if (!r) { ui.err = 'Aquesta partida ja no existeix.'; return surt(); }
+  const noms = Object.entries(r.players || {}).filter(([k]) => k !== pid).map(([, p]) => p.name.toLowerCase());
+  let final = nom, n = 2;
+  while (noms.includes(final.toLowerCase())) final = `${nom} ${n++}`;
+  LS.setItem('intrus-nom', nom);
+  vistaAnterior = '';
+  await db.update(`${R()}/players/${pid}`, { name: final, score: 0, joinedAt: db.now() });
+}
+
+// ─────────────────── Accions de la persona presentadora ───────────────────
+function comencaRonda() {
+  const jugadors = Object.keys(room.players || {});
+  const k = quantsIntrusos(jugadors.length);
+  const usades = room.usedWords || {};
+  let disponibles = PARAULES.map((p, i) => i).filter(i => !usades[i]);
+  if (!disponibles.length) disponibles = PARAULES.map((p, i) => i);
+  const idx = disponibles[Math.floor(Math.random() * disponibles.length)];
+  const paraula = PARAULES[idx];
+  const intrusos = barreja(jugadors).slice(0, k);
+  let ordre = barreja(jugadors);
+  while (intrusos.includes(ordre[0]) && ordre.length > k) ordre.push(ordre.shift()); // un intrús mai comença
+  const opcions = barreja([paraula, ...barreja(PARAULES.filter(p => p !== paraula)).slice(0, 5)]);
+  upd({ state: 'word', round: (room.round || 0) + 1, word: paraula, intruders: Object.fromEntries(intrusos.map(i => [i, true])),
+    order: ordre, options: opcions, turn: 0, turnStart: null, turnDone: null, votes: null, guesses: null, result: null,
+    voteEnd: null, ['usedWords/' + idx]: true });
+}
+const comencaPistes = () => upd({ state: 'clues', turn: 0, turnStart: db.now(), turnDone: null });
+function seguentTorn() {
+  const t = room.turn + 1;
+  if (t >= room.order.length) return comencaVotacio();
+  upd({ turn: t, turnStart: db.now(), turnDone: null });
+}
+const comencaVotacio = () => upd({ state: 'vote', voteEnd: db.now() + TEMPS_VOT * 1000 });
+
+function tancaVotacio() {
+  const vots = room.votes || {}, ordre = room.order || [], intr = room.intruders || {}, guesses = room.guesses || {};
+  const count = {}, guanyat = {}, atrapat = {};
+  ordre.forEach(p => { count[p] = 0; guanyat[p] = 0; });
+  for (const [, t] of Object.entries(vots)) Object.keys(t || {}).forEach(x => { if (x in count) count[x]++; });
+  const votants = Object.keys(vots).length;
+  const llindar = Math.max(1, Math.ceil(votants / 3));
+  for (const i of Object.keys(intr)) {
+    atrapat[i] = (count[i] || 0) >= llindar;
+    if (!atrapat[i]) guanyat[i] += 150;
+    if (guesses[i] === room.word) guanyat[i] += 100;
+  }
+  for (const [v, t] of Object.entries(vots)) {
+    if (intr[v]) continue;
+    Object.keys(t || {}).forEach(x => { if (intr[x]) guanyat[v] = (guanyat[v] || 0) + 100; });
+  }
+  const o = { state: 'reveal', result: { count, gained: guanyat, caught: atrapat, thr: llindar } };
+  ordre.forEach(p => { if (room.players?.[p]) o[`players/${p}/score`] = (room.players[p].score || 0) + (guanyat[p] || 0); });
+  upd(o);
+}
+function novaPartida() {
+  const o = { state: 'lobby', round: 0, word: null, intruders: null, order: null, options: null, votes: null, guesses: null, result: null };
+  Object.keys(room.players || {}).forEach(p => o[`players/${p}/score`] = 0);
+  upd(o);
+}
+
+// Rellotge: actualitza comptes enrere i fa avançar el joc (només ho fa el mòbil presentador)
+setInterval(() => {
+  if (!db) return;
+  document.querySelectorAll('[data-end]').forEach(el => el.textContent = Math.max(0, Math.ceil((+el.dataset.end - db.now()) / 1000)));
+  document.querySelectorAll('[data-bar]').forEach(el => {
+    const [a, b] = el.dataset.bar.split(',').map(Number);
+    el.style.width = (100 - Math.min(1, Math.max(0, (db.now() - a) / (b - a))) * 100) + '%';
+  });
+  if (!room || room.host !== pid) return;
+  if (room.state === 'clues') {
+    const clau = room.round + '-' + room.turn;
+    const fi = room.turnStart + (room.settings?.clueSecs || 10) * 1000;
+    if (ui.adv !== clau && (room.turnDone === room.turn || db.now() > fi + 400)) { ui.adv = clau; seguentTorn(); }
+  }
+  if (room.state === 'vote' && ui.tancat !== room.round) {
+    const nv = Object.keys(room.votes || {}).length;
+    if (nv >= (room.order || []).length || db.now() > room.voteEnd + 400) { ui.tancat = room.round; tancaVotacio(); }
+  }
+}, 200);
+
+// Mantenir la pantalla encesa durant la partida
+let wake = null;
+document.addEventListener('click', async () => { try { if (!wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => wake = null); } } catch {} });
+
+// ─────────────────── Vistes ───────────────────
+const nom = p => esc(room.players?.[p]?.name || '—');
+const jugadorsOrdenats = () => Object.entries(room.players || {}).sort((a, b) => (b[1].score || 0) - (a[1].score || 0));
+const esHost = () => room.host === pid;
+const capcalera = () => {
+  const s = room.settings || {};
+  const me = room.players[pid];
+  return `<div class="barra"><span>Sala <b>${esc(codi)}</b>${room.round ? ` · Ronda <b>${room.round}/${s.rounds}</b>` : ''}</span><span>${esc(me.name)} · <b>${me.score || 0}</b> punts</span></div>`;
+};
+const host = html => esHost() ? `<div class="host"><p>🎙️ Ets la persona presentadora</p>${html}</div>` : '';
+
+function render() {
+  let vista, html;
+  if (!codi || !room) { vista = 'inici'; html = vInici(); }
+  else if (!room.players?.[pid]) { vista = 'unir'; html = vUnir(); }
+  else {
+    const enRonda = (room.order || []).includes(pid);
+    vista = room.state;
+    if (['word', 'clues', 'vote'].includes(room.state) && !enRonda) { vista = 'espera'; html = capcalera() + vEspera(); }
+    else html = capcalera() + ({ lobby: vSala, word: vParaula, clues: vPistes, vote: vVot, reveal: vResultat, end: vFinal }[room.state] || vSala)();
+  }
+  // No redibuixem formularis mentre algú hi escriu
+  if ((vista === 'inici' || vista === 'unir') && vista === vistaAnterior) return;
+  vistaAnterior = vista;
+  $app.innerHTML = html + (demo ? `<p class="demo">⚙️ Mode prova: només funciona entre pestanyes d'aquest navegador. Configura Firebase (config.js) per jugar amb mòbils.</p>` : '');
+  lliga();
+}
+
+function vInici() {
+  return `<h1>🎄 L'intrús<br>de Nadal 🤫</h1>
+  <p class="sub">Tothom té la mateixa paraula… menys els intrusos.</p>
+  ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+  <div class="panell">
+    <label for="codi">Tens un codi de partida?</label>
+    <input id="codi" class="codi" maxlength="4" placeholder="ABCD" autocomplete="off">
+    <button class="btn verd" id="bEntrarCodi">Entra a la partida</button>
+  </div>
+  <div class="panell">
+    <label for="nomHost">Ets qui presenta? Escriu el teu nom</label>
+    <input id="nomHost" maxlength="16" placeholder="El teu nom" value="${esc(nomDesat())}">
+    <button class="btn or" id="bCrear">Crea una partida nova</button>
+  </div>
+  ${regles()}`;
+}
+function vUnir() {
+  return `<h1>🎄 L'intrús<br>de Nadal 🤫</h1>
+  <p class="sub">Partida <b>${esc(codi)}</b></p>
+  ${ui.err ? `<div class="err">${esc(ui.err)}</div>` : ''}
+  <div class="panell">
+    <label for="nom">Com et dius? (o el teu malnom)</label>
+    <input id="nom" maxlength="16" placeholder="El teu nom" value="${esc(nomDesat())}" autocomplete="off">
+    <button class="btn verd" id="bUnir">Som-hi! 🎅</button>
+  </div>
+  ${regles()}`;
+}
+const regles = () => `<div class="panell"><b>Com es juga</b><ul class="regles">
+  <li>📱 Tothom rep la mateixa paraula de Nadal en secret… menys 1, 2 o 3 <b>intrusos</b>, que no la saben.</li>
+  <li>🗣️ Per torns, cadascú diu <b>una pista</b> en veu alta. Ni massa clara (els intrusos l'endevinarien) ni massa amagada (sospitarien de tu!).</li>
+  <li>🗳️ Al final, tothom vota al mòbil qui creu que són els intrusos.</li>
+  <li>🏆 +100 per cada intrús que encertis. Si ets intrús: +150 si t'escapes i +100 si endevines la paraula.</li></ul></div>`;
+
+function vSala() {
+  const jug = Object.entries(room.players || {}).sort((a, b) => a[1].joinedAt - b[1].joinedAt);
+  const n = jug.length, s = room.settings || {};
+  const xips = `<div class="xips">${jug.map(([k, p]) => `<span class="xip ${k === pid ? 'jo' : ''}">${esc(p.name)}${esHost() && k !== pid ? `<button data-treu="${k}" aria-label="Treu ${esc(p.name)}">✕</button>` : ''}</span>`).join('')}</div>`;
+  if (!esHost()) return `<h2>Ja ets dins! 🎉</h2><p class="sub">Esperant que comenci la partida…</p>
+    <div class="panell"><p class="centre"><b>${n}</b> jugadors</p>${xips}</div>${regles()}`;
+  const url = location.origin + location.pathname + '?sala=' + codi;
+  let qr = '';
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch { qr = ''; }
+  return `<h2>Convida la gent 📲</h2>
+  <div class="panell centre">
+    ${qr ? `<div class="qr">${qr}</div>` : ''}
+    <p class="petit" style="margin:10px 0 0">Escanegeu el QR o entreu amb el codi</p>
+    <div class="codigran">${esc(codi)}</div>
+    <button class="btn gris petit" id="bComparteix">${ui.copiat ? '✓ Enllaç copiat' : '🔗 Comparteix l\'enllaç (WhatsApp…)'}</button>
+  </div>
+  <div class="panell"><p class="centre" style="margin-top:0"><b>${n}</b> jugadors · ${quantsIntrusos(n)} intrús${quantsIntrusos(n) > 1 ? 'os' : ''} per ronda</p>${xips}</div>
+  <div class="host"><p>🎙️ Ets la persona presentadora</p>
+    <label for="sRondes">Rondes</label>
+    <select id="sRondes">${[3, 4, 5, 6].map(v => `<option ${v == s.rounds ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <label for="sSecs">Segons per dir cada pista</label>
+    <select id="sSecs">${[8, 10, 15, 20].map(v => `<option ${v == s.clueSecs ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    <p class="petit" style="color:var(--text);font-weight:400;margin-top:8px">Amb ${n} persones, cada ronda durarà uns ${Math.ceil((n * (s.clueSecs || 10) + TEMPS_VOT + 60) / 60)} minuts.</p>
+    <button class="btn or" id="bComenca" ${n < 3 ? 'disabled' : ''}>${n < 3 ? 'Calen almenys 3 jugadors' : 'Comença la partida! 🎄'}</button>
+  </div>`;
+}
+
+function carta() {
+  const intrus = room.intruders?.[pid];
+  const k = Object.keys(room.intruders || {}).length;
+  if (!ui.veure) return `<div class="carta tapada" id="carta"><div style="font-size:3rem">🎁</div><b style="font-size:1.4rem">Toca per veure la teva paraula</b><small>Que no ho vegi ningú!</small></div>`;
+  if (intrus) return `<div class="carta intrus" id="carta"><div style="font-size:3rem">🤫</div><div class="paraula">Ets l'INTRÚS!</div>
+    <div>No saps la paraula. Escolta les pistes i fes veure que la saps.</div>
+    ${k > 1 ? `<small style="margin-top:8px">Aquesta ronda hi ha ${k} intrusos, però no saps qui són els altres.</small>` : ''}<small style="margin-top:8px">Toca per amagar</small></div>`;
+  return `<div class="carta" id="carta"><small>La teva paraula és</small><div class="paraula">${esc(room.word)}</div>
+    <small>Hi ha ${k} intrús${k > 1 ? 'os' : ''} que no la sap${k > 1 ? 'en' : ''}. Toca per amagar</small></div>`;
+}
+function vParaula() {
+  const ordre = room.order || [];
+  const vist = ordre.filter(p => room.players?.[p]?.seen === room.round).length;
+  return `<h2>Ronda ${room.round} 🎲</h2>${carta()}
+  <p class="sub" style="margin-top:14px">Mira la paraula i torna-la a amagar. Quan tothom estigui a punt, començaran les pistes.</p>
+  ${host(`<p class="petit" style="color:var(--text);font-weight:400">${vist} de ${ordre.length} ja han mirat la paraula</p>
+    <button class="btn or" id="bPistes">Comencem les pistes 🗣️</button>`)}`;
+}
+function vPistes() {
+  const ordre = room.order, t = room.turn, qui = ordre[t];
+  const secs = room.settings?.clueSecs || 10, fi = room.turnStart + secs * 1000;
+  const jo = qui === pid;
+  const seguents = ordre.slice(t + 1, t + 4).map(p => `<span class="xip ${p === pid ? 'jo' : ''}">${nom(p)}</span>`).join('');
+  return `<p class="centre petit" style="margin-top:14px">Pista ${t + 1} de ${ordre.length}</p>
+  ${jo ? `<div class="gran bot">ET TOCA! 🎤</div><p class="centre">Digues una pista en veu alta</p>` : `<p class="centre" style="margin:0">Ara parla</p><div class="gran">${nom(qui)}</div>`}
+  <div class="compte" data-end="${fi}">${secs}</div>
+  <div class="temps"><i data-bar="${room.turnStart},${fi}"></i></div>
+  ${jo ? `<button class="btn verd" id="bFet">Ja he dit la pista ✓</button>` : ''}
+  ${seguents ? `<p class="centre petit">Després:</p><div class="seguents">${seguents}</div>` : ''}
+  <div style="margin-top:18px">${carta()}</div>
+  ${host(`<button class="btn or petit" id="bSeguent">Següent ▶</button><button class="btn gris petit" id="bAVotar">Salta a la votació</button>`)}`;
+}
+function vVot() {
+  const ordre = room.order || [], k = Object.keys(room.intruders || {}).length;
+  const intrus = room.intruders?.[pid];
+  const votat = room.votes?.[pid];
+  const nv = Object.keys(room.votes || {}).length;
+  const compte = `<div class="compte" data-end="${room.voteEnd}" style="font-size:2.4rem">${TEMPS_VOT}</div>`;
+  if (votat) return `<h2>Vot enviat ✓</h2>${compte}<p class="sub">Han votat ${nv} de ${ordre.length}. Esperant la resta…</p>
+    ${host(`<button class="btn or" id="bTanca">Tanca la votació i mostra els resultats</button>`)}`;
+  const nSel = Object.keys(ui.sel).length;
+  const pot = nSel === k && (!intrus || ui.guess);
+  return `<h2>Qui ${k > 1 ? `són els ${k} intrusos` : 'és l\'intrús'}? 🕵️</h2>${compte}
+  <p class="centre petit">Tria ${k} persona${k > 1 ? 'es' : ''} (${nSel}/${k})</p>
+  <div class="graella">${ordre.filter(p => p !== pid).map(p => `<button class="opcio ${ui.sel[p] ? 'sel' : ''}" data-vot="${p}">${nom(p)}</button>`).join('')}</div>
+  ${intrus ? `<div class="panell"><b>🤫 Ets intrús: quina creus que era la paraula?</b><p class="petit">+100 punts si l'encertes</p>
+    <div class="graella">${(room.options || []).map(o => `<button class="opcio intrusopt ${ui.guess === o ? 'sel' : ''}" data-guess="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>` : ''}
+  <button class="btn verd" id="bVota" ${pot ? '' : 'disabled'}>Envia el vot 🗳️</button>
+  <p class="centre petit">Han votat ${nv} de ${ordre.length}</p>
+  ${host(`<button class="btn or petit" id="bTanca">Tanca la votació ara</button>`)}`;
+}
+function ranking(max) {
+  const llista = jugadorsOrdenats();
+  const mostra = max ? llista.slice(0, max) : llista;
+  const pos = llista.findIndex(([k]) => k === pid);
+  let h = `<ol class="ranking">${mostra.map(([k, p], i) => `<li class="${k === pid ? 'jo' : ''}"><span>${i + 1}. ${esc(p.name)}</span><span>${p.score || 0}</span></li>`).join('')}</ol>`;
+  if (max && pos >= max) h += `<ol class="ranking"><li class="jo"><span>${pos + 1}. ${esc(llista[pos][1].name)}</span><span>${llista[pos][1].score || 0}</span></li></ol>`;
+  return h;
+}
+function vResultat() {
+  const r = room.result || {}, intr = Object.keys(room.intruders || {});
+  const count = r.count || {}, caught = r.caught || {}, gained = r.gained || {}, guesses = room.guesses || {};
+  const jo = gained[pid] || 0;
+  const ultima = room.round >= (room.settings?.rounds || 4);
+  const mesVotats = Object.entries(count).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return `<p class="centre" style="margin:14px 0 0">La paraula era…</p><div class="gran">${esc(room.word)}</div>
+  <div class="panell"><b>${intr.length > 1 ? 'Els intrusos eren' : 'L\'intrús era'}:</b>
+    ${intr.map(i => `<div class="resultat"><span><b>${nom(i)}</b>${i === pid ? ' (tu!)' : ''}<br><span class="petit">${count[i] || 0} vots · ha dit «${esc(guesses[i] || '—')}» ${guesses[i] === room.word ? '✅' : '❌'}</span></span>
+      <span style="font-size:1.1rem;font-weight:800;text-align:right">${caught[i] ? '🚨 Atrapat!' : '🥷 S\'ha escapat!'}</span></div>`).join('')}
+    <p class="petit">Un intrús queda atrapat si el voten almenys ${r.thr || 1} persones (un terç del grup).</p></div>
+  <div class="panell centre"><b>Aquesta ronda has guanyat</b><div class="punts">+${jo}</div></div>
+  ${mesVotats.length ? `<div class="panell"><b>Els més votats</b>${mesVotats.map(([p, c]) => `<div class="resultat"><span>${nom(p)} ${room.intruders?.[p] ? '🤫' : '😇'}</span><b>${c}</b></div>`).join('')}</div>` : ''}
+  <div class="panell"><b>Classificació</b>${ranking(5)}</div>
+  ${host(ultima ? `<button class="btn or" id="bFinal">Mostra la classificació final 🏆</button>` : `<button class="btn or" id="bRonda">Següent ronda ▶</button>`)}
+  ${!esHost() ? `<p class="sub">Esperant la ${ultima ? 'classificació final' : 'següent ronda'}…</p>` : ''}`;
+}
+function vFinal() {
+  const ll = jugadorsOrdenats();
+  const p = i => ll[i] ? `${esc(ll[i][1].name)}<br>${ll[i][1].score || 0}` : '';
+  return `<h1>🏆 Classificació final</h1>
+  <div class="podi"><div class="p2"><span>🥈</span>${p(1)}</div><div class="p1"><span>🥇</span>${p(0)}</div><div class="p3"><span>🥉</span>${p(2)}</div></div>
+  <div class="panell">${ranking()}</div>
+  <p class="sub">Bon Nadal i bones festes! 🎄✨</p>
+  ${host(`<button class="btn or" id="bNova">Torna a jugar (punts a zero)</button>`)}`;
+}
+const vEspera = () => `<h2>Hola, ${esc(room.players[pid].name)}! 👋</h2>
+  <div class="panell centre"><div style="font-size:3rem">⏳</div><p>Aquesta ronda ja ha començat. Entraràs a la següent!</p></div>${regles()}`;
+
+// ─────────────────── Esdeveniments ───────────────────
+function lliga() {
+  const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  const val = id => document.getElementById(id)?.value.trim() || '';
+  on('bEntrarCodi', () => {
+    const c = val('codi').toUpperCase().replace(/[^A-Z]/g, '');
+    if (c.length !== 4) { ui.err = 'El codi té 4 lletres.'; vistaAnterior = ''; return render(); }
+    ui.err = ''; vistaAnterior = ''; subscriu(c);
+  });
+  on('bCrear', () => {
+    const n = val('nomHost');
+    if (!n) { ui.err = 'Escriu el teu nom per crear la partida.'; vistaAnterior = ''; return render(); }
+    ui.err = ''; creaSala(n);
+  });
+  on('bUnir', () => {
+    const n = val('nom');
+    if (!n) { ui.err = 'Escriu el teu nom!'; vistaAnterior = ''; return render(); }
+    ui.err = ''; entra(n);
+  });
+  document.getElementById('nom')?.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('bUnir').click(); });
+  document.getElementById('codi')?.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('bEntrarCodi').click(); });
+  document.querySelectorAll('[data-treu]').forEach(b => b.onclick = () => upd({ ['players/' + b.dataset.treu]: null }));
+  on('bComparteix', async () => {
+    const url = location.origin + location.pathname + '?sala=' + codi;
+    if (navigator.share) { try { await navigator.share({ title: "L'intrús de Nadal", text: `Entra a la partida ${codi}!`, url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); ui.copiat = true; render(); } catch {}
+  });
+  const sR = document.getElementById('sRondes'), sS = document.getElementById('sSecs');
+  if (sR) sR.onchange = () => upd({ 'settings/rounds': +sR.value });
+  if (sS) sS.onchange = () => upd({ 'settings/clueSecs': +sS.value });
+  on('bComenca', comencaRonda);
+  on('carta', () => {
+    ui.veure = !ui.veure;
+    if (ui.veure && room.players?.[pid]?.seen !== room.round) upd({ [`players/${pid}/seen`]: room.round });
+    render();
+  });
+  on('bPistes', comencaPistes);
+  on('bFet', () => upd({ turnDone: room.turn }));
+  on('bSeguent', () => { ui.adv = room.round + '-' + room.turn; seguentTorn(); });
+  on('bAVotar', comencaVotacio);
+  const k = Object.keys(room?.intruders || {}).length;
+  document.querySelectorAll('[data-vot]').forEach(b => b.onclick = () => {
+    const p = b.dataset.vot;
+    if (ui.sel[p]) delete ui.sel[p];
+    else { if (k === 1) ui.sel = {}; if (Object.keys(ui.sel).length < k) ui.sel[p] = true; }
+    render();
+  });
+  document.querySelectorAll('[data-guess]').forEach(b => b.onclick = () => { ui.guess = b.dataset.guess; render(); });
+  on('bVota', () => {
+    const o = { [`votes/${pid}`]: ui.sel };
+    if (room.intruders?.[pid]) o[`guesses/${pid}`] = ui.guess;
+    upd(o);
+  });
+  on('bTanca', () => { ui.tancat = room.round; tancaVotacio(); });
+  on('bRonda', comencaRonda);
+  on('bFinal', () => upd({ state: 'end' }));
+  on('bNova', novaPartida);
+}
+
+// ─────────────────── Inici ───────────────────
+(async () => {
+  try { await iniciaDb(); pid = fesPid(demo ? sessionStorage : LS); } catch (e) { $app.innerHTML = `<h1>L'intrús de Nadal</h1><div class="err">No s'ha pogut connectar. Revisa la connexió a internet i torna-ho a provar.</div>`; return; }
+  if (codi.length === 4) subscriu(codi); else render();
+})();
+</script>
+</body>
+</html>

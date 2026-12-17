@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="estil.css"><script src="taula.js"></script>
+<style>
+h1{left:90px;right:90px;top:1000px;font-size:96px;line-height:.92;letter-spacing:-1.5px}
+.txt{left:90px;right:90px;top:1110px;font-size:36px;line-height:1.18;opacity:.9}
+.nota{position:absolute;z-index:20;left:720px;top:790px;font-size:34px;font-style:italic;color:var(--ambre);transform:rotate(-6deg)}
+.nota:before{content:'';position:absolute;left:-70px;top:40px;width:60px;border-top:2px dashed rgba(233,179,95,.6);transform:rotate(-14deg)}
+</style></head><body>
+<div class="meta" style="left:90px;top:1265px">Promosalut Girona</div>
+<div class="meta" style="right:90px;top:1265px">3 / 4</div>
+<svg class="escena" width="1080" height="1350"></svg>
+<div class="nota">per a qui vulgui<br>venir</div>
+<h1>I sempre, <i>un plat de més.</i></h1>
+<p class="txt">Per a qui passa les festes sol. Per a qui troba a faltar algú. Per a qui encara no sap que està convidat.</p>
+<script>taula(document.querySelector('svg.escena'),{cx:540,cy:175,s:1.45});gra();</script>
+</body></html>

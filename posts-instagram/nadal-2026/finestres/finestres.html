@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8">
+<!-- Obrir amb ?h=1350 (post) o ?h=1920 (història) -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap');
+:root{--crema:#F3E6CC;--ambre:#E9B35F}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;overflow:hidden}
+body{background:linear-gradient(#0B1324 0%,#14213D 55%,#22314F 100%);position:relative;color:var(--crema);font-family:'Instrument Serif'}
+svg.escena{position:absolute;left:0;top:0;z-index:5}
+.gra{position:absolute;left:0;top:0;z-index:50;pointer-events:none;mix-blend-mode:screen;opacity:.2}
+.text{position:absolute;left:0;right:0;z-index:20;text-align:center}
+h1{font-weight:400;font-size:168px;line-height:.86;letter-spacing:-2.5px}
+h1 i,.sub i{font-style:italic;color:var(--ambre)}
+.sub{margin-top:30px;font-size:46px;line-height:1.12;font-style:italic;opacity:.92}
+.meta{position:absolute;z-index:30;font-family:'Space Mono';font-size:18px;letter-spacing:2px;text-transform:uppercase;opacity:.6}
+.logo{position:absolute;z-index:30;height:84px;border-radius:12px;left:50%;transform:translateX(-50%)}
+</style></head><body>
+<svg class="escena" width="1080"></svg>
+<div class="text">
+  <h1>Bones<br><i>festes.</i></h1>
+  <p class="sub">Des de totes les mirades,<br>a totes les finestres.</p>
+</div>
+<div class="meta" id="m1">Promosalut Girona</div>
+<div class="meta" id="m2">Nadal 2026</div>
+<img class="logo" src="logo.png">
+<script>
+const H = +(new URLSearchParams(location.search).get('h') || 1350);
+const STORY = H > 1500;
+document.documentElement.style.height = document.body.style.height = H+'px';
+const NS='http://www.w3.org/2000/svg';
+const svg=document.querySelector('svg.escena'); svg.setAttribute('height',H);
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+let seed=11; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+
+// Disposició segons format
+const BASE = STORY ? 1430 : 1050;          // línia del riu
+const TEXT_TOP = STORY ? 300 : 150;
+document.querySelector('.text').style.top = TEXT_TOP+'px';
+const m1=document.getElementById('m1'), m2=document.getElementById('m2');
+if (STORY){ m1.style.cssText='left:0;right:0;text-align:center;top:'+(H-250)+'px'; m2.style.display='none'; document.querySelector('.logo').style.top=(H-200)+'px'; }
+else { m1.style.cssText='left:60px;top:60px'; m2.style.cssText='right:60px;top:60px'; document.querySelector('.logo').style.top=(H-125)+'px'; }
+
+// defs
+const d=el('defs',{});
+const f=el('filter',{id:'ona',x:'0',y:'0',width:'100%',height:'100%'},d);
+el('feTurbulence',{type:'fractalNoise',baseFrequency:'.003 .05',numOctaves:'2',seed:'3',result:'t'},f);
+el('feDisplacementMap',{in:'SourceGraphic',in2:'t',scale:'10',xChannelSelector:'R',yChannelSelector:'G'},f);
+const fb=el('filter',{id:'brill',x:'-60%',y:'-60%',width:'220%',height:'220%'},d);
+el('feGaussianBlur',{stdDeviation:'9'},fb);
+const gr=el('linearGradient',{id:'aigua',x1:0,y1:0,x2:0,y2:1},d);
+el('stop',{offset:'0%','stop-color':'#1C2A47'},gr); el('stop',{offset:'100%','stop-color':'#0B1324'},gr);
+const fade=el('linearGradient',{id:'fade',x1:0,y1:0,x2:0,y2:1},d);
+el('stop',{offset:'0%','stop-color':'#fff','stop-opacity':'.55'},fade); el('stop',{offset:'100%','stop-color':'#fff','stop-opacity':'0'},fade);
+const mk=el('mask',{id:'mfade'},d); el('rect',{x:0,y:BASE,width:1080,height:H-BASE,fill:'url(#fade)'},mk);
+
+// estrelles
+for(let k=0;k<70;k++){ const x=rnd()*1080, y=rnd()*(BASE-420); el('circle',{cx:x,cy:y,r:rnd()*1.6+.4,fill:'#F3E6CC',opacity:(rnd()*.5+.2).toFixed(2)}); }
+
+// campanar de fons (silueta)
+const ciutat=el('g',{});
+const cx0=812, top0=BASE-(STORY?780:700);
+el('path',{d:`M${cx0-34} ${BASE} L${cx0-34} ${top0+170} L${cx0-22} ${top0+150} L${cx0} ${top0} L${cx0+22} ${top0+150} L${cx0+34} ${top0+170} L${cx0+34} ${BASE} Z`,fill:'#1A2643'},ciutat);
+el('rect',{x:120,y:BASE-560,width:150,height:560,fill:'#18233F'},ciutat);
+el('path',{d:`M120 ${BASE-560} L195 ${BASE-620} L270 ${BASE-560} Z`,fill:'#18233F'},ciutat);
+
+// façanes
+const MUR=['#6E3B2E','#7A5C2C','#5B3347','#3D4A60','#80502E','#4C5A3E','#6A4A5E','#7B3F33','#5E5230','#46506A'];
+const PERSIANA='#1F3A33';
+const LLUMS=['#F2C46B','#F2C46B','#F2C46B','#F6D48C','#E9A14E'];
+const GRUP=['#D9A441','#6FB08F','#5B8DB0','#A9789A','#C97B4E','#A9C2A3','#D2553F'];
+let x=-20, i=0;
+while(x<1100){
+  const w=Math.round(95+rnd()*70), h=Math.round((STORY?380:250)+rnd()*(STORY?260:180));
+  const g=el('g',{},ciutat);
+  el('rect',{x,y:BASE-h,width:w,height:h,fill:MUR[i%MUR.length]},g);
+  el('rect',{x,y:BASE-h,width:w,height:h,fill:'#0B1324',opacity:.38},g);
+  // ràfec
+  el('rect',{x:x-4,y:BASE-h-8,width:w+8,height:10,fill:'#2A2230'},g);
+  const cols=Math.max(1,Math.floor((w-24)/46)), rows=Math.floor((h-60)/78);
+  const gap=(w-cols*24)/(cols+1);
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      const wx=x+gap+c*(24+gap), wy=BASE-h+34+r*78;
+      if (wy+40>BASE-30) continue;
+      const on = rnd()<.58;
+      let col = LLUMS[Math.floor(rnd()*LLUMS.length)];
+      if (on && rnd()<.22) col = GRUP[Math.floor(rnd()*GRUP.length)];
+      if (on){ el('rect',{x:wx-6,y:wy-6,width:36,height:52,fill:col,opacity:.45,filter:'url(#brill)'},g); }
+      el('rect',{x:wx,y:wy,width:24,height:40,fill:on?col:'#121B30'},g);
+      if (on){ el('line',{x1:wx+12,y1:wy,x2:wx+12,y2:wy+40,stroke:'rgba(60,40,20,.35)','stroke-width':1.5},g);
+               el('line',{x1:wx,y1:wy+17,x2:wx+24,y2:wy+17,stroke:'rgba(60,40,20,.35)','stroke-width':1.5},g); }
+      // persianes
+      el('rect',{x:wx-9,y:wy,width:8,height:40,fill:PERSIANA,opacity:.9},g);
+      el('rect',{x:wx+25,y:wy,width:8,height:40,fill:PERSIANA,opacity:.9},g);
+      if (rnd()<.3) el('rect',{x:wx-12,y:wy+42,width:48,height:4,fill:'#1A1520'},g);
+    }
+  }
+  x+=w; i++;
+}
+// mur del riu
+el('rect',{x:0,y:BASE-26,width:1080,height:26,fill:'#141C30'},ciutat);
+
+// aigua i reflex
+el('rect',{x:0,y:BASE,width:1080,height:H-BASE,fill:'url(#aigua)'});
+const ref=el('g',{mask:'url(#mfade)'});
+const cl=ciutat.cloneNode(true); cl.setAttribute('transform',`translate(0 ${2*BASE}) scale(1 -1)`); cl.setAttribute('filter','url(#ona)');
+ref.appendChild(cl);
+for(let k=0;k<26;k++){ const y=BASE+8+rnd()*(H-BASE-20); const x0=rnd()*1080; el('line',{x1:x0,y1:y,x2:x0+40+rnd()*160,y2:y,stroke:'#F2C46B','stroke-width':1.5,opacity:(rnd()*.25+.05).toFixed(2)}); }
+
+document.body.insertAdjacentHTML('beforeend',`<svg class="gra" width="1080" height="${H}"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .35 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`);
+</script>
+</body></html>

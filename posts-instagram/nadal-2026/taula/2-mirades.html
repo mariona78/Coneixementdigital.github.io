@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><link rel="stylesheet" href="estil.css"><script src="taula.js"></script>
+<style>
+h1{left:90px;top:120px;font-size:100px;line-height:.92;letter-spacing:-1.5px}
+.et{position:absolute;z-index:20;width:230px}
+.et b{display:flex;align-items:center;gap:10px;font-family:'Space Mono';font-weight:400;font-size:15px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.et b span{flex:0 0 14px;height:14px;border-radius:50%}
+.et em{display:block;font-style:normal;font-size:31px;line-height:1.02}
+.et.dre{text-align:right}.et.dre b{justify-content:flex-end}
+.et.mig{text-align:center}.et.mig b{justify-content:center}
+.peu{left:90px;right:90px;bottom:70px;font-size:34px;font-style:italic;opacity:.85}
+</style></head><body>
+<div class="meta" style="left:60px;top:60px">Promosalut Girona</div>
+<div class="meta" style="right:60px;top:60px">2 / 4</div>
+<h1>Cada plat,<br><i>una mirada.</i></h1>
+<svg class="escena" width="1080" height="1350"></svg>
+<script>
+const CX=540, CY=775, S=.6;
+taula(document.querySelector('svg.escena'),{cx:CX,cy:CY,s:S});
+const E=[
+ ['el moviment','Una volta després de dinar.'],
+ ["l’alimentació",'Menjar a poc a poc.'],
+ ['el descans','Migdiada sense culpa.'],
+ ['la ment','Dir com estàs, de veritat.'],
+ ['el plat de més','Per a qui està sol.'],
+ ['la cura','Cuidar qui et cuida.'],
+ ['la xarxa','Una trucada, de veu.'],
+ ["l’alegria",'Riure fort i sovint.']];
+E.forEach(([t,f],i)=>{
+  const a=angle(i)*Math.PI/180, c=Math.cos(a), sn=Math.sin(a);
+  const R = Math.abs(sn)>.9 ? 300 : (Math.abs(c)>.9 ? 300 : 305);
+  let x=CX+R*c, y=CY+R*sn;
+  const d=document.createElement('div'); d.className='et';
+  d.innerHTML=`<b><span style="background:var(${COLORS[i]})"></span>${t}</b><em>${f}</em>`;
+  document.body.appendChild(d);
+  const h=d.offsetHeight, w=230;
+  if (Math.abs(c)<.2){ d.classList.add('mig'); x-=w/2; y = sn<0 ? y-h-10 : y+20; }
+  else if (c>0){ x+=4; y-=h/2; }
+  else { d.classList.add('dre'); x-=w+4; y-=h/2; }
+  d.style.left=x+'px'; d.style.top=y+'px';
+});
+gra();
+</script>
+<p class="peu">Disciplines diferents, una mateixa taula.</p>
+</body></html>

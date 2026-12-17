@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap');
+:root{
+  --nit:#0E1729;--nit2:#16213A;--crema:#F3E6CC;--ambre:#E9B35F;--or:#D9A441;
+  --c1:#6FB08F;--c2:#D2553F;--c3:#D9A441;--c4:#5B8DB0;--c5:#A9789A;--c6:#A9C2A3;--c7:#C97B4E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:radial-gradient(ellipse 90% 70% at 50% 55%,#1A2846 0%,var(--nit) 70%);position:relative;color:var(--crema);font-family:'Instrument Serif'}
+svg.escena{position:absolute;inset:0;z-index:5}
+.gra{position:absolute;inset:0;z-index:50;pointer-events:none;mix-blend-mode:screen;opacity:.22}
+.meta{position:absolute;z-index:30;font-family:'Space Mono';font-size:18px;letter-spacing:2px;text-transform:uppercase;color:var(--crema);opacity:.6}
+.logo{position:absolute;z-index:30;height:70px;border-radius:12px}
+h1,h2,p{position:absolute;z-index:20;font-weight:400}
+i{font-style:italic;color:var(--ambre)}

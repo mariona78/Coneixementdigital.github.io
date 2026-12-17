@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,700;1,700&family=Lato:wght@400;700;900&display=swap');
+
+:root {
+  --crema: #F4F1EA;
+  --verd: #2E5961;
+  --or: #E0B96B;
+  --coral: #D9574A;
+  --verd-clar: #D8E7E5;
+  --gris: #5b6366;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body {
+  font-family: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--crema);
+  color: var(--verd);
+  position: relative;
+  padding: 70px 76px 0;
+}
+body.fosc { background: var(--verd); color: #fff; }
+
+.sol {
+  position: absolute; top: -170px; right: -150px;
+  width: 440px; height: 440px; border-radius: 50%;
+  background: var(--or);
+}
+.anella {
+  position: absolute; width: 54px; height: 54px; border-radius: 50%;
+  border: 4px solid var(--coral);
+}
+
+.etiqueta {
+  display: flex; align-items: center; gap: 18px;
+  font-weight: 900; font-size: 19px; letter-spacing: 3.5px;
+  text-transform: uppercase; color: var(--verd);
+  position: relative; z-index: 2;
+}
+.etiqueta::before {
+  content: ''; width: 56px; height: 10px; border-radius: 6px; background: var(--or);
+}
+.fosc .etiqueta { color: var(--or); }
+
+h1 {
+  font-family: 'Noto Serif', Georgia, serif; font-weight: 700;
+  font-size: 46px; line-height: 1.3; margin-top: 30px;
+  position: relative; z-index: 2;
+}
+h1 em { display: block; font-style: italic; color: var(--coral); }
+h1 em.gran { font-size: 64px; margin-top: 4px; }
+.fosc h1 { font-size: 58px; }
+.fosc h1 em { color: var(--or); }
+
+.subtitol { font-size: 26px; line-height: 1.45; color: var(--gris); margin-top: 22px; max-width: 800px; }
+.fosc .subtitol { color: #e7eeee; }
+
+.peu {
+  position: absolute; left: 76px; right: 76px; bottom: 44px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 18px; color: var(--gris);
+}
+.peu b { color: var(--verd); }
+.fosc .peu, .fosc .peu b { color: #fff; }
+.peu .font { max-width: 560px; line-height: 1.35; }
+
+/* Diapositiva 1 */
+.targeta-verda {
+  margin-top: 56px; background: var(--verd); border-radius: 40px;
+  padding: 46px 60px 52px; text-align: center; color: #fff;
+}
+.cercle {
+  width: 260px; height: 260px; border-radius: 50%; background: #fff;
+  margin: 0 auto; display: flex; align-items: center; justify-content: center;
+}
+.targeta-verda h2 { font-family: 'Noto Serif', Georgia, serif; font-size: 52px; margin-top: 46px; }
+.targeta-verda p { font-size: 23px; margin-top: 12px; color: #dfe9e8; }
+.pastilla {
+  display: inline-flex; align-items: center; gap: 18px;
+  background: var(--coral); color: #fff; border-radius: 60px;
+  padding: 24px 74px; margin-top: 44px;
+  font-weight: 900; font-size: 38px; letter-spacing: 1.5px;
+}
+
+/* Diapositiva 2 */
+.files { margin-top: 64px; display: flex; flex-direction: column; gap: 20px; }
+.fila {
+  background: #fff; border-radius: 30px; padding: 22px 28px;
+  display: flex; align-items: center; gap: 30px; color: var(--verd);
+}
+.num {
+  flex: 0 0 128px; height: 96px; border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif', Georgia, serif; font-weight: 700; font-size: 46px;
+}
+.num.coral { background: var(--coral); color: #fff; }
+.num.clar { background: var(--verd-clar); }
+.num.or { background: var(--or); }
+.num.vora { border: 3px solid var(--verd); }
+.fila h3 { font-family: 'Noto Serif', Georgia, serif; font-size: 34px; }
+.fila p { font-size: 22px; color: var(--gris); margin-top: 4px; }
+.fila p.fort { font-weight: 700; color: var(--verd); }
+
+.repartiment {
+  margin-top: 46px; font-weight: 900; font-size: 16px; letter-spacing: 2.5px; color: var(--or);
+}
+.barra { display: flex; gap: 4px; margin-top: 18px; height: 40px; }
+.barra div { height: 100%; }
+
+/* Diapositiva 3 */
+.motius { margin-top: 70px; display: flex; flex-direction: column; gap: 22px; }
+.motiu {
+  background: #fff; border-radius: 40px; padding: 48px 46px;
+  display: flex; align-items: center; gap: 36px; min-height: 230px;
+}
+.icona {
+  flex: 0 0 120px; height: 120px; border-radius: 50%; background: var(--verd-clar);
+  display: flex; align-items: center; justify-content: center;
+}
+.motiu h3 { font-family: 'Noto Serif', Georgia, serif; font-size: 36px; line-height: 1.32; }
+.vot {
+  margin-top: 60px; background: var(--verd); color: #fff; border-radius: 40px;
+  padding: 46px 50px; display: flex; align-items: center; gap: 30px;
+}
+.vot h3 { font-family: 'Noto Serif', Georgia, serif; font-size: 33px; line-height: 1.3; }
+.vot h3 em { display: block; color: var(--or); }
+
+@page { size: 1080px 1350px; margin: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
